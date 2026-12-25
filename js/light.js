@@ -19,11 +19,13 @@ export class Light{
    fragmentShader:`precision highp float;in vec4 vC;out vec4 o;void main(){o=vC;}`});
   this.oc=new THREE.OrthographicCamera(-3.6,3.6,3.6,-3.6,.1,12);this.pc=new THREE.PerspectiveCamera(140,1,.03,9);this.lc=new THREE.PerspectiveCamera(90,1,.035,9)}
  size(h){if(h<=this.H)return;this.H=h;const N=THREE.NearestFilter,mk=()=>new THREE.WebGLRenderTarget(TW,h,{type:THREE.HalfFloatType,minFilter:N,magFilter:N,depthBuffer:false});this.a?.dispose();this.b?.dispose();this.a=mk();this.b=mk();this.tA.value=this.a.texture;this.tB.value=this.b.texture;this.cold=true}
+ /** The same corners as bare points. They share the model's buffers, so they are kept for as long as the model is: letting go of them sooner would take the buffers from every other copy of it. */
+ points(model){if(!model.userData.points){const P=model.attributes,g=model.userData.points=new THREE.BufferGeometry();g.setAttribute('position',P.position);g.setAttribute('normal',P.normal);model.addEventListener('dispose',()=>g.dispose())}return model.userData.points}
  /** Give a mesh its own stretch of the light table. occluder: it throws shade; the walls only receive. */
  add(mesh,occluder=true,id=null){const P=mesh.geometry.attributes,n=P.position.count;let base=null;const h=this.holes.find(h=>h[1]>=n);if(h){base=h[0];h[0]+=n;h[1]-=n}else{base=this.free;this.free+=n}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',P.position);g.setAttribute('normal',P.normal);const pts=new THREE.Points(g,this.pm);pts.frustumCulled=false;pts.matrixAutoUpdate=false;pts.onBeforeRender=()=>{this.pm.uniforms.uBase.value=base;this.pm.uniformsNeedUpdate=true};this.rec.add(pts);
+  const g=this.points(mesh.geometry);const pts=new THREE.Points(g,this.pm);pts.frustumCulled=false;pts.matrixAutoUpdate=false;pts.onBeforeRender=()=>{this.pm.uniforms.uBase.value=base;this.pm.uniformsNeedUpdate=true};this.rec.add(pts);
   let oc=null;if(occluder){oc=new THREE.Mesh(mesh.geometry,this.dm);oc.matrixAutoUpdate=false;oc.frustumCulled=false;oc.userData.id=id;this.occ.add(oc)}this.slots.set(mesh,{mesh,base,n,pts,oc});return base}
- remove(mesh){const s=this.slots.get(mesh);if(!s)return;this.rec.remove(s.pts);if(s.oc)this.occ.remove(s.oc);s.pts.geometry.dispose();this.holes.push([s.base,s.n]);this.slots.delete(mesh)}
+ remove(mesh){const s=this.slots.get(mesh);if(!s)return;this.rec.remove(s.pts);if(s.oc)this.occ.remove(s.oc);this.holes.push([s.base,s.n]);this.slots.delete(mesh)}
  /** Start gathering again. windows: points on the glass; lamps: [{p,power,id,side}]; skip: ids lifted off the floor. */
  start(windows,lamps,skip){this.size(Math.ceil(this.free/TW)+80);
   for(const s of this.slots.values()){s.mesh.updateMatrixWorld();s.pts.matrix.copy(s.mesh.matrixWorld);if(s.oc){s.oc.matrix.copy(s.mesh.matrixWorld);s.oc.visible=!skip?.has(s.oc.userData.id)}}
