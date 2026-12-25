@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Homebody: your room, your pet</title>
+<meta name="description" content="Build a room, decorate it, make your own cat or dog and watch them settle in. A concept by Tidewright."><meta name="theme-color" content="#cdd8a0"><meta property="og:title" content="Homebody: your room, your pet"><meta property="og:description" content="Build a room, make your cat or dog, and watch them settle in."><meta property="og:image" content="https://nchain85-boop.github.io/yourroom/assets/still.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V13L7 3l6 5h6l6-5 3 10v17z' fill='%23561a24'/%3E%3Ccircle cx='12' cy='17' r='2' fill='%23cdd8a0'/%3E%3Ccircle cx='20' cy='17' r='2' fill='%23cdd8a0'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/style.css?v=12251539"></head><body>
+<canvas id="cv" tabindex="0" aria-label="Your room in 3D"></canvas>
+<div id="name"><h1 id="roomname"></h1></div>
+<header><p class="mark">Homebody</p><nav><button id="toggle"></button><button id="lang"></button><button id="sound" class="ic" aria-pressed="false"></button></nav></header>
+<div id="visit" hidden><p></p><button class="solid" id="mine"></button></div>
+<section id="panel" aria-label="Decorate">
+ <div id="bar"><div id="acts"><button id="undo" class="ic"></button><button id="dice" class="ic"></button><button id="photo" class="ic"></button><button id="share" class="ic"></button></div>
+ <label id="time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><input id="hour" type="range" min="0" max="100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z" fill="currentColor"/></svg></label></div>
+ <div id="tabs" role="tablist"></div><div id="body"></div>
+</section>
+<p id="toast" role="status" aria-live="polite"></p>
+<dialog id="pic"><div class="shots"><button data-s="room"></button><button data-s="pet"></button></div><img alt=""><div class="row"><button class="solid" id="savepic"></button><button id="sendpic"></button><button id="closepic"></button></div></dialog>
+<div id="load"><p class="mark">Homebody</p><p class="msg"></p><i><b></b></i><button class="solid" hidden></button></div>
+<script>window.STAMP='12251539'</script><script type="module" src="app.js?v=12251539"></script></body></html>

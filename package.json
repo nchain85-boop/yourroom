@@ -1,0 +1,1 @@
+{"name":"homebody","private":true,"type":"module","scripts":{"test":"node --test tests/all.test.mjs","build":"npm test && esbuild js/main.js --bundle --minify --format=esm --target=es2022 --outfile=app.js"},"devDependencies":{"esbuild":"^0.25.0","three":"0.180.0"}}

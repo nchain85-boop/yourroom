@@ -1,0 +1,21 @@
+// Every word on the page, in English and simplified Chinese.
+export const W={
+ title:['Homebody','Homebody'],tag:['Build a room. Move your pet in.','搭一个小房间，让你的宠物住进来。'],
+ room:['Room','房间'],things:['Things','家具'],pet:['Pet','宠物'],
+ shape:['Shape','房型'],square:['Box room','方形小屋'],long:['Long room','长条房'],attic:['Attic','阁楼'],
+ walls:['Wall paint','墙面颜色'],paper:['Wallpaper','墙纸'],second:['Second colour','第二种颜色'],floor:['Floor','地板'],floorc:['Floor colour','地板颜色'],curtains:['Curtains','窗帘'],
+ p0:['Plain','纯色'],p1:['Stripes','条纹'],p2:['Daisies','小雏菊'],p3:['Panelling','护墙板'],p4:['Gingham','格子'],
+ f0:['Boards','木地板'],f1:['Herringbone','人字拼'],f2:['Tiles','方砖'],f3:['Carpet','地毯'],f4:['Straw mats','榻榻米'],none:['None','不要'],
+ in_room:['In this room','房间里有'],empty:['Empty the room','清空房间'],add:['Add something','添加家具'],
+ c_rest:['Rest','休息'],c_work:['Tables','桌椅'],c_store:['Storage','收纳'],c_light:['Light','灯'],c_green:['Plants','植物'],c_wall:['Wall','墙饰'],c_floor:['Rugs','地毯'],c_small:['Little things','小物件'],c_pet:['For the pet','宠物用品'],
+ turn:['Turn','转一转'],remove:['Take away','拿走'],done:['Done','好了'],send:['Send {n} here','叫{n}过来'],colour:['Colour','颜色'],colour2:['Second colour','第二种颜色'],movehint:['Drag it to move it.','拖动就能移动。'],
+ kind:['Who lives here?','谁住在这里？'],cat:['Cat','猫'],shiba:['Curly tail','卷尾狗'],corgi:['Short legs','短腿狗'],spaniel:['Floppy ears','垂耳狗'],name:['Name','名字'],type:['Kind','种类'],build:['Shape and fur','体型和毛'],about:['About','关于'],hint:['Tap a thing to change it. Hold and drag to move it.','点一下就能修改，按住拖动就能移动。'],coats:['Coat','毛色'],own:['Mix your own','自己调'],
+ base:['Fur','底色'],mark:['Markings','花纹颜色'],pattern:['Pattern','花纹'],n0:['Plain','纯色'],n1:['Tabby','虎斑'],n2:['Patches','色块'],n3:['Points','重点色'],n4:['Blanket','背毯'],n5:['Spots','斑点'],white:['White','白色部分'],pale:['Pale underneath','浅色肚皮'],fur:['Fur length','毛长'],chub:['Roundness','圆润度'],eyes:['Eyes','眼睛'],odd:['Odd eyes','异瞳'],shuffle:['Move the markings','换个花纹位置'],
+ undo:['Undo','撤销'],dice:['Surprise me','随机一个'],photo:['Take a picture','拍照'],share:['Copy link','复制链接'],copied:['Link copied. Anyone who opens it sees this room.','链接已复制，打开就能看到这个房间。'],copythis:['Copy this link','复制这个链接'],save:['Save picture','保存图片'],sendpic:['Share picture','分享图片'],wholeroom:['Whole room','整个房间'],closeup:['Close-up','特写'],close:['Close','关闭'],
+ sound:['Sound','声音'],morning:['Morning','早晨'],night:['Night','晚上'],time:['Time of day','时间'],hide:['Just watch','只看看'],show:['Decorate','布置'],
+ full:['There is no space left for that.','放不下啦。'],lost:['Some things did not fit: {n}','有些东西放不下：{n}'],cannot:['{n} cannot get there.','{n}过不去。'],stuck:['{n} needs a bit of floor.','给{n}留点地方吧。'],
+ visiting:["You're visiting {n}",'你在{n}家做客'],mine:['Make my own','我也要做一个'],roomof:["{n}'s room",'{n}的房间'],
+ concept:['A concept by Tidewright. The brand is invented and nothing is for sale. Your room stays on this device unless you share its link.','Tidewright 的概念作品。品牌是虚构的，不出售任何东西。你的房间只保存在这台设备上，除非你分享链接。'],
+ starter:['Start from','从这里开始'],bare:['Empty room','空房间'],no3d:["This device can't draw the 3D room, so here is a picture of one.",'这台设备无法显示 3D 房间，先看一张图片吧。'],loading:['Moving in','正在搬家'],failed:["The room didn't load. Check your connection and try again.",'房间没有加载出来，请检查网络后再试。'],retry:['Try again','再试一次'],lang:['中文','English'],stroke:['Stroke {n}','摸摸{n}'],
+ bed:['Bed','床'],sofa:['Sofa','沙发'],armchair:['Teddy armchair','羊羔绒单椅'],pouf:['Knitted pouf','针织坐墩'],chair:['Chair','椅子'],desk:['Desk','书桌'],coffee:['Low table','茶几'],bedside:['Bedside table','床头柜'],sideboard:['Sideboard','边柜'],bookcase:['Bookcase','书架'],wardrobe:['Wardrobe','衣柜'],ruground:['Round rug','圆地毯'],rugrect:['Fringed rug','流苏地毯'],floorlamp:['Floor lamp','落地灯'],tablelamp:['Mushroom lamp','蘑菇灯'],lantern:['Paper lantern','纸灯笼'],stringlights:['String lights','串灯'],candle:['Candle','蜡烛'],monstera:['Monstera','龟背竹'],plant:['Little plant','小盆栽'],flowers:['Flowers','花瓶'],mirror:['Arched mirror','拱形镜'],printsun:['Sunrise print','日出挂画'],printpet:['Bear print','小熊挂画'],shelf:['Shelf','置物架'],books:['Books','书'],mug:['Mug','马克杯'],records:['Record player','唱片机'],petbed:['Pet bed','宠物窝'],bowls:['Food and water','食盆水碗'],cattree:['Cat tree','猫爬架'],ball:['Ball of wool','毛线球']};
+let L=0;export const setLang=z=>{L=z?1:0};export const zh=()=>L===1;export const t=(k,n)=>(W[k]?W[k][L]:k).replace('{n}',n??'');
