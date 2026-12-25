@@ -6,7 +6,7 @@ setLang((q.get('lang')||store()||'en')==='zh');const CAT=await(await fetch('asse
 const h=(tag,cls,html='',at={})=>{const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;for(const n in at)n.startsWith('on')?e.addEventListener(n.slice(2),at[n]):e.setAttribute(n,at[n]);return e};
 const pic=n=>`<img src="assets/shop/${n}.webp${V}" alt="" width="480" height="480">`,url=n=>'shop.html?i='+n+'&lang='+(zh()?'zh':'en');
 function draw(){document.documentElement.lang=zh()?'zh-CN':'en';document.title=t(k)+' · Homebody';const c=CAT[k],a=hex(q.get('a'),c?.A||'#c5cf9c'),b=hex(q.get('b'),c?.B||a),changed=c&&(a.toLowerCase()!==c.A.toLowerCase()||c.B&&b.toLowerCase()!==c.B.toLowerCase());
- const size=c?t('size',[c.w,c.d,c.h].map(v=>Math.max(1,Math.round(v*100))).join(' × ')):t('finish'),show=isFinish(k)?`<div class="roll" style="background:${a}"></div>`:pic(k);
+ const size=c?t('size',[c.w,c.d,c.h].map(v=>Math.max(1,Math.round(v*100))).join(' × ')):t('finish'),show=isFinish(k)?`<div class="roll" style="background:${k==='paper5'?b:a}"></div>`:pic(k);
  const info=h('div','info',`<h1>${t(k)}</h1><p class="price">${money(PRICE[k],zh())}</p><p>${size}</p><p class="cols">${t('incolour')} <i style="background:${a}"></i>${c&&!c.B?'':a===b?'':`<i style="background:${b}"></i>`}</p>${changed?`<p class="fine">${t('shownin')}</p>`:''}`);
  if(done)info.append(h('div','ok',`<b>${t('ordered')}</b><span>${t('pretend')}</span>`,{role:'status'}));else info.append(h('button','buy',t('buynow')+' · '+money(PRICE[k],zh()),{onclick:()=>{done=true;draw();m.querySelector('.ok').scrollIntoView({block:'nearest'})}}));
  if(!isFinish(k))info.append(h('a','put',t('putin'),{href:'./?add='+k+'&lang='+(zh()?'zh':'en')}));

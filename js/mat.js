@@ -54,7 +54,8 @@ const WALL=`if(slot>.5&&slot<1.5&&vM==0){vec2 p=vS;float w=fwidth(p.x)+fwidth(p.
    if(uStyle==1){float B=.11,q=abs(fract(p.x/B)-.5)*B;al=mix(al,b,aa(q-B*.25,w));}
    else if(uStyle==2){float B=.17;vec2 g=p/B;float o=mod(floor(g.y),2.)*.5;vec2 q=(fract(vec2(g.x+o,g.y))-.5)*B;float a=atan(q.y,q.x),r=length(q);float d=.017+.008*cos(a*5.+floor(g.x+o)*2.)-r;al=mix(al,b,aa(d,w));al=mix(al,uA,aa(.0055-r,w));}
    else if(uStyle==3){float H=.92;if(p.y<H){al=b;id=5;float B=.115,q=fract(p.x/B)*B;gap=.30*(1.-aa(min(q,B-q)-.0018,max(w,.001)))*soft;}if(abs(p.y-H-.018)<.018){al=b*1.04;id=5;}if(p.y>H-.012&&p.y<H)gap=.3;}
-   else if(uStyle==4){float B=.09;vec2 g=step(.5,fract(p/B));vec2 q=abs(fract(p/B)-.5)*B;al=mix(al,b,(g.x+g.y)*.5);}}`;
+   else if(uStyle==4){float B=.09;vec2 g=step(.5,fract(p/B));vec2 q=abs(fract(p/B)-.5)*B;al=mix(al,b,(g.x+g.y)*.5);}
+   else if(uStyle==5)al=mix(al,b,aa(.96-p.y,w));}`;
 /** The view through the glass: sky, a far line of roofs and trees, all from the angle you look at. */
 export function viewMaterial(S){return new THREE.ShaderMaterial({uniforms:{uNight:S.uNight,uSkyA:S.uSkyA,uSkyB:S.uSkyB,uDayK:S.uDayK},vertexShader:'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:`varying vec3 w;uniform float uNight,uDayK;uniform vec3 uSkyA,uSkyB;float h1(float x){return fract(sin(x*127.1)*43758.5);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=h1(i.x+i.y*57.),b=h1(i.x+1.+i.y*57.),c=h1(i.x+(i.y+1.)*57.),d=h1(i.x+1.+(i.y+1.)*57.);return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}

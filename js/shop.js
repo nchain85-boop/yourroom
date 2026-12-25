@@ -1,9 +1,10 @@
-// What things cost and what is in the basket. No drawing here, so it can be tested. Every price is invented.
+// What things cost and what is in the basket. No drawing here, so it can be tested. Every price is invented, but set near what budget shops asked in December 2026, for the size and amount used.
 /** [yuan, pounds] */
-export const PRICE={bed:[699,89],sofa:[899,119],armchair:[329,45],pouf:[99,14],chair:[79,12],desk:[199,29],coffee:[159,22],bedside:[89,14],sideboard:[459,65],bookcase:[219,32],wardrobe:[499,75],ruground:[79,12],rugrect:[99,15],floorlamp:[89,14],tablelamp:[45,7],lantern:[29,5],stringlights:[19,3],candle:[15,3],monstera:[69,12],plant:[19,4],flowers:[29,5],mirror:[129,19],printsun:[25,4],printpet:[25,4],shelf:[39,6],books:[29,5],mug:[15,3],records:[199,35],petbed:[49,8],bowls:[29,5],cattree:[139,22],ball:[9,2],teddy:[39,6],bunny:[35,5],
- paint:[89,15],paper1:[69,11],paper2:[79,12],paper3:[129,20],paper4:[69,11],floor0:[239,35],floor1:[259,38],floor2:[189,28],floor3:[159,24],floor4:[199,29],curtain:[59,9]};
-/** The low-cost shelf: nothing over 99 yuan or 15 pounds. */
-export const CHEAP=Object.keys(PRICE).filter(k=>PRICE[k][0]<=99&&PRICE[k][1]<=15);
+export const PRICE={bed:[999,169],sofa:[899,119],armchair:[399,79],pouf:[129,29],chair:[79,20],desk:[249,45],coffee:[129,22],bedside:[89,20],sideboard:[499,99],bookcase:[259,45],wardrobe:[599,99],ruground:[99,20],rugrect:[119,22],floorlamp:[129,22],tablelamp:[59,12],lantern:[29,5],stringlights:[19,5],candle:[15,3],monstera:[99,20],plant:[19,5],flowers:[29,6],mirror:[159,30],printsun:[59,13],printpet:[49,10],shelf:[49,10],books:[35,6],mug:[15,3],records:[299,49],petbed:[49,8],bowls:[29,5],cattree:[159,30],ball:[9,2],teddy:[39,10],bunny:[39,10],
+ // finishes are for the whole box room: about 30 square metres of wall, 13 of floor
+ paint:[139,30],paper1:[179,65],paper2:[179,65],paper3:[159,55],paper4:[179,65],paper5:[79,20],floor0:[599,129],floor1:[799,179],floor2:[399,119],floor3:[299,85],floor4:[499,119],curtain:[89,15]};
+/** The low-cost shelf: nothing over 129 yuan or 25 pounds. */
+export const CHEAP=Object.keys(PRICE).filter(k=>PRICE[k][0]<=129&&PRICE[k][1]<=25);
 export const isFinish=k=>/^(paint|paper\d|floor\d|curtain)$/.test(k);
 export const money=(p,zh)=>(zh?'¥':'£')+p[zh?0:1].toLocaleString('en-GB');
 /** What this room needs buying. before: the room as it was, so whatever was already there is free. */
