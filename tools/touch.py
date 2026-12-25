@@ -38,9 +38,9 @@ with sync_playwright() as p:
                 if k>=q.count() : break
                 q.nth(k).click(); audit()
                 if part=='c' and k==9: break
-                m=g.locator('#body .g button').count()
+                m=g.locator('#body .g button:not(.mine)').count()
                 for j in range(m):
-                    e=g.locator('#body .g button')
+                    e=g.locator('#body .g button:not(.mine)')
                     if j<e.count(): e.nth(j).click(); n+=1
                     if t==1 and g.locator('.edit .solid').count(): audit(); g.locator('.edit .solid').click()
                     if t==2 and k==0: g.wait_for_function('hb.petKind()===hb.room.pet.kind')

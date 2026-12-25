@@ -2,7 +2,7 @@
 import sys,os,base64,io
 sys.path.insert(0,os.path.dirname(__file__))
 from PIL import Image
-S=160;O='/tmp/thumbs';os.makedirs(O,exist_ok=True)
+S=int(os.environ.get('SIZE',160));O='/tmp/thumbs'+('' if S==160 else str(S));os.makedirs(O,exist_ok=True)
 JS='''async(k)=>{const T=hb.world,THREE=hb.THREE,item=!!CAT[k],kind=item?null:k.replace(/\\d+$/,''),V=(...a)=>hb.world.sun.position.clone().set(...a);
  const wall=item&&CAT[k].kind==='wall',m=item&&CAT[k],it=item?[{k,id:900+THUMBS.indexOf(k),x:0,y:m.at||0,z:wall?-1.79:0,r:0,a:m.A,b:m.B||'#888888',...(wall?{wall:'back'}:{})}]:[];
  const room={...hb.room,shape:'square',curtain:0,wall:'#efe6d2',wall2:'#efe6d2',floorc:'#d9b98c',items:it,hour:.3};if(m&&m.kind==='top')it[0].y=.6;if(m&&m.kind==='ceiling')it[0].y=2.6;

@@ -1,6 +1,6 @@
 import json,glob,gzip,os,re
 cat={}
-order="bed sofa armchair pouf chair desk coffee bedside sideboard bookcase wardrobe ruground rugrect floorlamp tablelamp lantern stringlights candle monstera plant flowers mirror printsun printpet shelf books mug records petbed bowls cattree ball".split()
+order="bed sofa armchair pouf chair desk coffee bedside sideboard bookcase wardrobe ruground rugrect floorlamp tablelamp lantern stringlights candle monstera plant flowers mirror printsun printpet shelf books mug records petbed bowls cattree ball teddy bunny".split()
 O='../assets/'; tot=0
 for k in order:
     m=json.load(open(f'out/{k}.json')); cat[k]=m

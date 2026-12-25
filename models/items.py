@@ -275,3 +275,23 @@ def stringlights(it):
     f=lambda t:(-.8+1.6*t,-.022,-.17*(1-(abs(2*(t*2%1)-1))**2)); it.add(tube([f(k/24) for k in range(25)],.0022,5,poly=True),'paint','A',edge=.2)
     for k in range(12): x,y,z=f((k+.5)/12); it.add(cyl(.007,.018,(x,y,z-.020)),'paint','A',edge=.2); it.add(lathe([(0,-.052),(.010,-.048),(.0155,-.034),(.011,-.018),(0,-.016)],14,(x,y,z)),'glow','B')
     for x in(-.8,0,.8): it.add(cyl(.005,.03,(x,-.001,0),(90,0,0)),'brass','#c79a52')
+def blob(r,at,sc=(1,1,1),rot=(0,0,0),seg=26):
+    k=16; return place(lathe([(r*math.sin(math.pi*i/k),-r*math.cos(math.pi*i/k)) for i in range(k+1)],seg),at,rot,sc)
+def softtoy(it,ears):
+    P=lambda o,c='A',m='plush':it.add(o,m,c,smooth=85,edge=.05)
+    P(blob(.082,(0,.005,.085),(1,.88,1.05))); P(blob(.058,(0,-.028,.082),(.98,.86,1.0)),'B')
+    P(blob(.074,(0,-.004,.222),(1.06,.94,.94))); P(blob(.032,(0,-.060,.205),(1.15,.80,.82)),'B')
+    for s in(-1,1):
+        P(blob(.034,(s*.052,-.078,.034),(.92,1.75,.95),(8,0,s*20))); P(blob(.026,(s*.074,-.136,.045),(1,.42,1.12),(0,0,s*20)),'B')
+        P(blob(.026,(s*.086,-.028,.122),(.88,.95,1.95),(-20,-s*26,0)))
+        if ears=='bear': P(blob(.028,(s*.058,.0,.284),(1,.55,1))); P(blob(.019,(s*.058,-.011,.283),(1,.42,1)),'B')
+        else: P(blob(.024,(s*.034,.006,.345),(1.0,.48,3.1),(6,s*9,0))); P(blob(.015,(s*.034,-.0055,.342),(1.0,.36,3.5),(6,s*9,0)),'B')
+        it.add(blob(.0078,(s*.030,-.066,.232),(1,.7,1.1),seg=14),'ceramic','#1e1a1c',smooth=85)
+    it.add(blob(.0095,(0,-.0855,.213),(1.3,.7,.85),seg=14),'ceramic','#3a2226' if ears=='bear' else '#c9776f',smooth=85)
+    if ears=='bear':
+        it.add(tube([(.058*math.cos(a*math.pi/6),.052*math.sin(a*math.pi/6)-.002,.158) for a in range(12)],.0085,8,cyclic=True),'linen','#d0533b',edge=.05); it.add(blob(.012,(0,-.060,.156),(1,.7,1)),'linen','#d0533b')
+        for s in(-1,1): it.add(blob(.017,(s*.024,-.061,.155),(1.35,.5,.95),(0,s*14,0)),'linen','#d0533b',smooth=85)
+@item(kind='top',w=.20,d=.24,h=.32,cat='small',A='#b98a57',B='#e8d3ae')
+def teddy(it): softtoy(it,'bear')
+@item(kind='top',w=.20,d=.24,h=.42,cat='small',A='#f1ece0',B='#e8a99a')
+def bunny(it): softtoy(it,'hare')
