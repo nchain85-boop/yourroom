@@ -42,7 +42,7 @@ export function createLife({room,kind='cat',seed=7,calm=false,sunDir=[-.7,.6,.2]
  const to=(p,s)=>{if(c.b===p&&c.t>=1){c.a=p;return}c.a=c.t>.5?c.b:c.a;c.b=p;c.t=0;c.dur=s};
  const spotOf=id=>id==='sun'?nav.sun(sunDir):nav.spots.find(s=>s.id===id);
  /** Read the plan again, after something was moved. The pet stays where it is if it still can. */
- function replan(next=plan,k=kind){plan=next;const changed=k!==kind;kind=k;nav=survey(plan,kind);B=BODY[kind];dog=kind!=='cat';for(const i of plan.items)if(CAT[i.k].toy){if(!balls.has(i.id))balls.set(i.id,{x:i.x,z:i.z,vx:0,vz:0,roll:0,ax:0});}for(const id of balls.keys())if(!plan.items.some(i=>i.id===id))balls.delete(id);
+ function replan(next=plan,k=kind){plan=next;const changed=k!==kind;kind=k;nav=survey(plan,kind);B=BODY[kind];dog=kind!=='cat';for(const i of plan.items)if(CAT[i.k].toy){if(!balls.has(i.id))balls.set(i.id,{x:i.x,z:i.z,vx:0,vz:0,roll:0,ax:0});}for(const id of balls.keys())if(!plan.items.some(i=>i.id===id&&CAT[i.k].toy))balls.delete(id);
   c.out=!nav.size;if(c.out)return;if(c.spot?.level){const s=nav.spots.find(s=>s.id===c.spot.id);if(s&&!changed&&(c.mode==='rest'||c.mode==='pose')){const moved=Math.hypot(s.x-c.x,s.z-c.z)>.02||Math.abs(s.y-c.y)>.02;c.spot=s;if(moved){c.x=s.x;c.z=s.z;c.y=s.y}return}}
   // what it was standing on has gone, or it is standing in the new sofa: step to the nearest clear floor
   const cell=nav.cell(c.x,c.z);if(c.y>.05||!nav.free[cell]||c.mode==='jump'){const n=nav.nearest(c.x,c.z);[c.x,c.z]=nav.at(n);c.y=0;c.pitch=0;c.jump=null;c.spot=null;to('stand',.3)}c.legs=[];c.goal=null;if(c.mode!=='rest'||c.y>.05||!c.spot){c.mode='rest';c.spot=null;if(c.b!=='sit'&&c.b!=='loaf'&&c.b!=='curl'){c.pose='sit';to('sit',.6)}c.left=range(1.5,3)}}
